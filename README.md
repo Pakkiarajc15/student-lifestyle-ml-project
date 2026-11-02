@@ -65,7 +65,7 @@ Some generated output files may not be present until the corresponding scripts h
 1. Clone the repository and enter its folder (replace the URL with the actual repository URL):
 
    ```powershell
-   git clone <YOUR-GITHUB-REPOSITORY-URL>
+   git clone https://github.com/Pakkiarajc15/student-lifestyle-ml-project.git
    cd student-lifestyle-ml-project
    ```
 
