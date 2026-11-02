@@ -204,6 +204,4 @@ Limitations include the single train/test split, possible dependencies between d
 - [Seaborn documentation](https://seaborn.pydata.org/)
 - [Scikit-learn documentation](https://scikit-learn.org/stable/)
 
-## Submission notes
 
-The Streamlit dashboard is the **interactive final report**, and the GitHub repository contains the application source, analysis scripts, dependencies and launch instructions. The separate Word/PDF report is not required if the dashboard satisfies the instructor's six-section rubric. Before submission, verify the exact rubric headings, repository access, dataset availability, and that another team member can launch the dashboard using the commands above.
