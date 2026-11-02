@@ -56,7 +56,6 @@ student-lifestyle-ml-project/
     └── feature_importance.csv
 ```
 
-Some generated output files may not be present until the corresponding scripts have been run. The notebook is optional if not included in the final repository.
 
 ## Quick start: run the final dashboard
 
@@ -65,7 +64,7 @@ Some generated output files may not be present until the corresponding scripts h
 1. Clone the repository and enter its folder (replace the URL with the actual repository URL):
 
    ```powershell
-   git clone <YOUR-GITHUB-REPOSITORY-URL>
+   git clone https://github.com/Pakkiarajc15/student-lifestyle-ml-project.git
    cd student-lifestyle-ml-project
    ```
 
@@ -204,6 +203,4 @@ Limitations include the single train/test split, possible dependencies between d
 - [Seaborn documentation](https://seaborn.pydata.org/)
 - [Scikit-learn documentation](https://scikit-learn.org/stable/)
 
-## Submission notes
 
-The Streamlit dashboard is the **interactive final report**, and the GitHub repository contains the application source, analysis scripts, dependencies and launch instructions. The separate Word/PDF report is not required if the dashboard satisfies the instructor's six-section rubric. Before submission, verify the exact rubric headings, repository access, dataset availability, and that another team member can launch the dashboard using the commands above.
