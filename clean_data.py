@@ -19,7 +19,7 @@ print("Dataset loaded successfully!")
 
 # Display first five records
 print("\nFirst 5 Student Records:")
-print(df.describe(include="all").to_string())
+print(df.head(5).to_string())
 
 # STEP 3: UNDERSTAND THE DATASET
 
