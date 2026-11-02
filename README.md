@@ -1,288 +1,209 @@
 # Student Lifestyle Analysis and GPA Prediction Using Machine Learning
 
-## 1. Project Overview
+**Course:** MSITM 6341  
+**Instructor:** Dean-Yuan Wang  
+**Final deliverable:** Interactive Streamlit dashboard (six-section report)  
+**Team size:** 3 students
 
-This project analyzes the relationship between college students' daily lifestyle activities, stress levels, and academic performance using Python.
+## Team members and contributions
 
-The project uses Exploratory Data Analysis (EDA) and supervised machine learning to identify patterns in student behavior and predict Grade Point Average (GPA).
-
-Two regression models are developed and evaluated:
-- Linear Regression
-- Random Forest Regressor
-
-**Key Finding:** Linear Regression outperformed Random Forest on the held-out test dataset, achieving an R² score of 0.5491 and an MAE of 0.1639.
-
-## 2. Project Objectives
-
-- Explore relationships between lifestyle activities and GPA.
-- Analyze student stress levels and daily time allocation.
-- Validate dataset quality and consistency.
-- Perform feature engineering and preprocessing.
-- Build and compare two regression models.
-- Evaluate prediction accuracy using MAE, RMSE, and R².
-- Identify important features influencing model predictions.
-
-## 3. Dataset
-
-**Source:** [Student Lifestyle Dataset — Kaggle](https://www.kaggle.com/datasets/steve1215rogg/student-lifestyle-dataset)
-
-The dataset contains **2,000 student records and 8 original columns**.
-
-| Column | Description |
+| Team member | Contribution |
 |---|---|
-| Student_ID | Unique student identifier |
-| Study_Hours_Per_Day | Daily study hours |
-| Extracurricular_Hours_Per_Day | Daily extracurricular hours |
-| Sleep_Hours_Per_Day | Daily sleep hours |
-| Social_Hours_Per_Day | Daily social activity hours |
-| Physical_Activity_Hours_Per_Day | Daily physical activity hours |
-| GPA | Student grade point average |
-| Stress_Level | Low, Moderate, or High |
+| **Christopher Pakkia Raj Devasirvatham** | Code development and documentation |
+| **Siyuan Yu** | Code development and document validation |
+| **Zhan Shi** | Code validation and presentation |
 
-**Target variable:** GPA
+The team consists of three members following a change in group membership. Contributions above reflect the team's stated responsibilities; GitHub history and project records provide supporting evidence of completed work.
 
-## 4. Technologies Used
+## Project overview
 
-- Python
-- Pandas
-- NumPy
-- Matplotlib
-- Seaborn
-- Scikit-learn
-- Jupyter Notebook
-- Visual Studio Code
-- Git and GitHub
+This project investigates relationships between students' daily activities, stress levels, and academic performance. We analyze a Student Lifestyle Dataset and compare two supervised regression algorithms for predicting GPA: **Linear Regression** and **Random Forest Regressor**.
 
-## 5. Project Structure
+**Research question:** How are lifestyle activities associated with GPA, and how accurately can GPA be predicted from these measurements?
+
+The interactive dashboard serves as the final report. It includes six sections: **Introduction; Data Cleaning & Preprocessing; Exploratory Data Analysis & Insights; Machine Learning Models & Evaluation; Conclusion; and References**.
+
+## Dataset
+
+**Source:** [Student Lifestyle Dataset on Kaggle](https://www.kaggle.com/datasets/steve1215rogg/student-lifestyle-dataset)
+
+- **Records:** 2,000
+- **Original columns:** 8
+- **Prediction target:** `GPA`
+- **Original fields:** `Student_ID`, `Study_Hours_Per_Day`, `Extracurricular_Hours_Per_Day`, `Sleep_Hours_Per_Day`, `Social_Hours_Per_Day`, `Physical_Activity_Hours_Per_Day`, `GPA`, `Stress_Level`
+
+Place the CSV at **`Data/student_lifestyle_dataset.csv`** (capital `D`). The dashboard reads this local file; it does not download the dataset automatically.
+
+## Repository structure
 
 ```text
 student-lifestyle-ml-project/
 ├── Data/
 │   └── student_lifestyle_dataset.csv
-├── outputs/
-│   ├── charts/
-│   ├── train_preprocessed.csv
-│   ├── test_preprocessed.csv
-│   ├── model_comparison.csv
-│   └── feature_importance.csv
-├── clean_data.py
-├── eda_analysis.py
-├── preprocessing.py
-├── model_training.py
-├── student_lifestyle_analysis.ipynb
+├── dashboard.py                 # Interactive six-section final report
+├── clean_data.py                # Data quality checks
+├── eda_analysis.py              # Exploratory analysis and saved charts
+├── preprocessing.py             # Feature engineering and train/test files
+├── model_training.py            # Model training, metrics and importance
+├── student_lifestyle_analysis.ipynb  # Notebook, if retained in repository
+├── requirements.txt             # Dashboard Python dependencies
 ├── README.md
-└── .gitignore
+└── outputs/                     # Generated files after running scripts
+    ├── charts/
+    ├── train_preprocessed.csv
+    ├── test_preprocessed.csv
+    ├── model_comparison.csv
+    └── feature_importance.csv
 ```
 
-## 6. Project Workflow
+Some generated output files may not be present until the corresponding scripts have been run. The notebook is optional if not included in the final repository.
 
-### Step 1: Data Ingestion and Validation
+## Quick start: run the final dashboard
 
-**Script:** `clean_data.py`
+**Prerequisites:** Python, Git, and a terminal (the following commands use Windows PowerShell).
 
-The dataset was loaded using Pandas and checked for missing values, duplicate records, invalid GPA values, invalid activity durations, inconsistent daily-hour totals, and invalid stress categories.
+1. Clone the repository and enter its folder (replace the URL with the actual repository URL):
 
-**Validation Results:**
+   ```powershell
+   git clone <YOUR-GITHUB-REPOSITORY-URL>
+   cd student-lifestyle-ml-project
+   ```
 
-| Validation | Result |
+2. Create a virtual environment:
+
+   ```powershell
+   python -m venv .venv
+   ```
+
+3. Install the dependencies using the environment's Python:
+
+   ```powershell
+   .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+   ```
+
+4. Ensure `Data/student_lifestyle_dataset.csv` exists.
+
+5. **Launch with Streamlit** (do not use `python dashboard.py`):
+
+   ```powershell
+   .\.venv\Scripts\python.exe -m streamlit run dashboard.py
+   ```
+
+6. Open the local address shown in the terminal, typically **http://localhost:8501**. To stop the server, press **Ctrl+C**.
+
+**Troubleshooting:** Warnings such as `missing ScriptRunContext` or `Session state does not function when running a script without streamlit run` usually mean `dashboard.py` was launched as an ordinary Python script instead of using the Streamlit command above.
+
+## Dashboard guide: six required report sections
+
+| Section | Content |
+|---|---|
+| **1. Introduction** | Research question, project scope, dataset overview and variables |
+| **2. Data Cleaning & Preprocessing** | Validation checks, engineered study/sleep ratio, selected features, 80/20 split and standardization |
+| **3. EDA & Insights** | GPA distribution, stress distribution, study-hours/GPA scatterplot, GPA by stress, correlation heatmap and interpretation |
+| **4. Models & Evaluation** | Linear Regression versus Random Forest, MAE/RMSE/R², prediction comparison and Random Forest feature importance |
+| **5. Conclusion** | Main findings, limitations and future improvements |
+| **6. References** | Dataset and library references, reproducibility guidance |
+
+**Interactive controls:** Use the sidebar to select stress levels and a range of study hours. These filters affect **EDA charts and filtered correlations only**. Machine learning models always train and evaluate against the **full, unfiltered dataset** so their scores remain comparable.
+
+## Methodology and implementation
+
+### 1. Data validation — `clean_data.py`
+
+Pandas was used to inspect the data and verify missing values, duplicate rows and student IDs, GPA bounds, activity-hour bounds, allowed stress categories, and whether the five daily activity categories total 24 hours.
+
+| Check | Result |
 |---|---:|
-| Total records | 2,000 |
-| Original columns | 8 |
+| Records | 2,000 |
 | Missing values | 0 |
 | Duplicate records | 0 |
 | Duplicate student IDs | 0 |
 | Invalid GPA values | 0 |
 | Invalid activity records | 0 |
-| Invalid daily totals | 0 |
+| Invalid 24-hour totals | 0 |
 | Invalid stress categories | 0 |
 
-No records required removal based on these checks.
+No records needed to be removed or imputed based on these checks.
 
-### Step 2: Exploratory Data Analysis
+### 2. Exploratory analysis — `eda_analysis.py`
 
-**Script:** `eda_analysis.py`
+We calculated descriptive statistics, compared stress categories, examined GPA distributions, and generated charts using Matplotlib and Seaborn.
 
-Five visualizations were generated:
+- **Average GPA:** approximately 3.12
+- **High stress:** 1,029 students (51.45%)
+- **Moderate stress:** 674 students (33.70%)
+- **Low stress:** 297 students (14.85%)
+- **Study hours versus GPA correlation:** approximately **+0.7345**
+- **Physical activity versus GPA correlation:** approximately **−0.3412**
 
-1. GPA distribution histogram
-2. Stress level distribution chart
-3. Study hours versus GPA scatterplot
-4. GPA by stress level boxplot
-5. Correlation heatmap
+These are observational associations, not evidence of cause and effect. The dataset does not directly measure loneliness.
 
-**Stress Distribution:**
+### 3. Preprocessing — `preprocessing.py`
 
-| Stress Level | Students | Percentage |
-|---|---:|---:|
-| High | 1,029 | 51.45% |
-| Moderate | 674 | 33.70% |
-| Low | 297 | 14.85% |
+We created a derived feature:
 
-**Correlation with GPA:**
+```python
+Study_Sleep_Ratio = Study_Hours_Per_Day / Sleep_Hours_Per_Day.clip(lower=0.1)
+```
 
-| Lifestyle Factor | Pearson Correlation |
-|---|---:|
-| Study Hours | +0.7345 |
-| Sleep Hours | -0.0043 |
-| Extracurricular Hours | -0.0322 |
-| Social Hours | -0.0857 |
-| Physical Activity Hours | -0.3412 |
+The five model inputs are `Study_Hours_Per_Day`, `Extracurricular_Hours_Per_Day`, `Sleep_Hours_Per_Day`, `Social_Hours_Per_Day`, and `Study_Sleep_Ratio`.
 
-Study hours demonstrated the strongest positive linear association with GPA.
+`Student_ID` was excluded as an identifier. Physical activity was omitted from this baseline feature set because the original daily activity variables sum to 24 hours, creating an exact dependency.
 
-Correlations represent associations and do not establish causation.
+We used an **80/20 train/test split**, with `random_state=42` (**1,600 training** and **400 testing** records). `StandardScaler` was fitted only on training data and then applied to testing data to avoid test-data leakage.
 
-### Step 3: Feature Engineering and Preprocessing
+### 4. Model training and evaluation — `model_training.py`
 
-**Script:** `preprocessing.py`
+We trained **Linear Regression** and **Random Forest Regressor** (200 trees, `random_state=42`) on the same feature set and evaluated both on the same held-out test set.
 
-Two preprocessing techniques were implemented:
+| Model | MAE ↓ | RMSE ↓ | R² ↑ |
+|---|---:|---:|---:|
+| **Linear Regression** | **0.163897** | **0.205187** | **0.549054** |
+| Random Forest | 0.182879 | 0.227806 | 0.444152 |
 
-**Feature Engineering:** Created a `Study_Sleep_Ratio` feature by dividing daily study hours by sleep hours, using a lower denominator bound to avoid division by zero.
+**Result:** Linear Regression performed better under this evaluation, with lower prediction errors and higher R². An MAE of 0.1639 corresponds to an average absolute error of about 0.164 GPA points.
 
-**Feature Scaling:** Applied `StandardScaler` to numerical predictors, fitting the scaler on training data only to prevent test-data leakage.
-
-The model used five features:
-- Study_Hours_Per_Day
-- Extracurricular_Hours_Per_Day
-- Sleep_Hours_Per_Day
-- Social_Hours_Per_Day
-- Study_Sleep_Ratio
-
-The dataset was divided into:
-
-| Dataset | Records | Percentage |
-|---|---:|---:|
-| Training | 1,600 | 80% |
-| Testing | 400 | 20% |
-
-A fixed random state of 42 was used for reproducibility.
-
-### Step 4: Machine Learning Model Development
-
-**Script:** `model_training.py`
-
-Two supervised regression algorithms were trained using the same preprocessed data.
-
-**Linear Regression:** A baseline model that estimates GPA through a linear combination of input features.
-
-**Random Forest Regressor:** An ensemble model using 200 decision trees to capture potentially nonlinear patterns.
-
-### Step 5: Model Evaluation
-
-Both models were evaluated using the same held-out test dataset.
-
-| Metric | Linear Regression | Random Forest |
-|---|---:|---:|
-| MAE | 0.163897 | 0.182879 |
-| RMSE | 0.205187 | 0.227806 |
-| R² | 0.549054 | 0.444152 |
-
-**Best Model: Linear Regression**
-
-Linear Regression achieved lower prediction errors and a higher R² score than Random Forest in this experiment.
-
-Its MAE of approximately 0.164 indicates an average absolute prediction error of 0.164 GPA points.
-
-### Step 6: Random Forest Feature Importance
+Random Forest feature importance from this experiment:
 
 | Feature | Importance |
 |---|---:|
-| Study_Hours_Per_Day | 59.32% |
-| Social_Hours_Per_Day | 12.05% |
-| Study_Sleep_Ratio | 10.92% |
-| Extracurricular_Hours_Per_Day | 10.80% |
-| Sleep_Hours_Per_Day | 6.90% |
+| Study hours | 59.32% |
+| Social hours | 12.05% |
+| Study/sleep ratio | 10.92% |
+| Extracurricular hours | 10.80% |
+| Sleep hours | 6.90% |
 
-Study hours were the most important feature in the trained Random Forest model.
+Feature importance is model-specific and **does not establish causation**.
 
-Feature importance describes the model's reliance on input variables, not causal effects.
+## Optional: run each analysis script
 
-## 7. How to Run the Project
-
-### Prerequisites
-
-Install Python and create a virtual environment.
-
-On Windows PowerShell:
+From the repository root, after installing dependencies and placing the CSV:
 
 ```powershell
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
+.\.venv\Scripts\python.exe clean_data.py
+.\.venv\Scripts\python.exe eda_analysis.py
+.\.venv\Scripts\python.exe preprocessing.py
+.\.venv\Scripts\python.exe model_training.py
 ```
 
-Install dependencies:
+The preprocessing script writes training and test data to `outputs/`; the model training script writes comparison and feature-importance results. EDA and model scripts generate figures in `outputs/charts/`.
 
-```powershell
-python -m pip install pandas numpy matplotlib seaborn scikit-learn jupyter ipykernel
-```
+## Conclusions and limitations
 
-Ensure the dataset is located at:
+Study hours were the strongest individual positive correlate of GPA and the largest Random Forest feature-importance contributor in this dataset. Linear Regression achieved the best held-out test performance of the two models we compared.
 
-```text
-Data/student_lifestyle_dataset.csv
-```
+Limitations include the single train/test split, possible dependencies between daily time-use features, unknown generalizability beyond the source dataset, and the fact that correlation and model importance do not establish causation. Future work could include cross-validation, hyperparameter tuning, alternative feature sets, a simple mean-prediction baseline, and external validation.
 
-Run the scripts in sequence from the project root:
+## References
 
-```powershell
-python clean_data.py
-python eda_analysis.py
-python preprocessing.py
-python model_training.py
-```
+- [Student Lifestyle Dataset — Kaggle](https://www.kaggle.com/datasets/steve1215rogg/student-lifestyle-dataset)
+- [Streamlit documentation](https://docs.streamlit.io/)
+- [Pandas documentation](https://pandas.pydata.org/docs/)
+- [NumPy documentation](https://numpy.org/doc/)
+- [Matplotlib documentation](https://matplotlib.org/stable/)
+- [Seaborn documentation](https://seaborn.pydata.org/)
+- [Scikit-learn documentation](https://scikit-learn.org/stable/)
 
-Generated charts and results are saved under the `outputs/` directory.
+## Submission notes
 
-## 8. Key Findings
-
-1. Study hours showed the strongest positive correlation with GPA.
-2. More than half of the students were categorized as having high stress.
-3. Linear Regression performed better than Random Forest on the test dataset.
-4. Study hours accounted for approximately 59.3% of the Random Forest feature importance.
-5. Lifestyle variables provided useful predictive information, although substantial GPA variation remained unexplained.
-
-## 9. Limitations and Future Improvements
-
-- The models were evaluated using one train/test split.
-- The analysis is observational and does not establish causation.
-- Dataset provenance and representativeness require verification.
-- The five original activity-hour variables sum to 24, creating dependencies between features.
-- Feature importance can be affected by correlated predictors.
-- The models have not been externally validated on an independent student population.
-
-Future improvements include cross-validation, hyperparameter tuning, alternative feature sets, comparison with baseline predictors, and evaluation on additional datasets.
-
-## 10. Team Collaboration
-
-This project was developed as a four-member academic group project.
-
-Team members collaborated through GitHub and Microsoft Teams for source code, research, analysis, review, documentation, and presentation preparation.
-
-**Team Members and Contributions:**
-
-| Team Member | Contributions |
-|---|---|
-| Member 1 | To be completed |
-| Member 2 | To be completed |
-| Member 3 | To be completed |
-| Member 4 | To be completed |
-
-Actual contributions should be verified against GitHub commits, reviews, and team activities before final submission.
-
-## 11. Conclusion
-
-This project demonstrates an end-to-end machine learning workflow, including data ingestion, validation, exploratory analysis, feature engineering, preprocessing, model training, and evaluation.
-
-Linear Regression achieved the strongest performance, with an R² of 0.5491 and an MAE of 0.1639.
-
-The results suggest that study-related lifestyle measurements provide meaningful predictive information about GPA within this dataset. However, further testing is necessary before generalizing these findings.
-
-## 12. References
-
-- [Kaggle — Student Lifestyle Dataset](https://www.kaggle.com/datasets/steve1215rogg/student-lifestyle-dataset)
-- [Pandas Documentation](https://pandas.pydata.org/docs/)
-- [NumPy Documentation](https://numpy.org/doc/)
-- [Scikit-learn Documentation](https://scikit-learn.org/stable/)
-- [Matplotlib Documentation](https://matplotlib.org/stable/)
-- [Seaborn Documentation](https://seaborn.pydata.org/)
+The Streamlit dashboard is the **interactive final report**, and the GitHub repository contains the application source, analysis scripts, dependencies and launch instructions. The separate Word/PDF report is not required if the dashboard satisfies the instructor's six-section rubric. Before submission, verify the exact rubric headings, repository access, dataset availability, and that another team member can launch the dashboard using the commands above.
