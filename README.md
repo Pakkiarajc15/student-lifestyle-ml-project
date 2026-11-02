@@ -56,7 +56,6 @@ student-lifestyle-ml-project/
     └── feature_importance.csv
 ```
 
-Some generated output files may not be present until the corresponding scripts have been run. The notebook is optional if not included in the final repository.
 
 ## Quick start: run the final dashboard
 
