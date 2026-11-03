@@ -1,6 +1,6 @@
 # Student Lifestyle Analysis and GPA Prediction Using Machine Learning
 
-**Course:** MSITM 6341  
+**Course:** MSITM 6341 (Group D) 
 **Instructor:** Dean-Yuan Wang  
 **Final deliverable:** Interactive Streamlit dashboard (six-section report)  
 **Team size:** 3 students
